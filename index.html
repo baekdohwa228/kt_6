@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventick — Билеты и события</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header" id="top">
+    <div class="container header-grid">
+        <a href="#top" class="logo">Eventick</a>
+
+        <nav class="nav" aria-label="Навигация">
+            <a href="#events">Schedule</a>
+            <a href="#events">Speakers</a>
+            <a href="#delivery">Ticket &amp; Delivery</a>
+            <a href="#blog">Blog</a>
+            <a href="#footer">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <button type="button" class="btn btn-primary" id="loginBtn">Login</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <p class="eyebrow">Featured Event</p>
+                <h1>SBS MTV The Kpop Show Ticket Package</h1>
+                <p class="hero-text">
+                    Look no further! Our SBS The Show tickets are the simplest way for you to experience a live Kpop recording.
+                </p>
+                <div class="hero-actions">
+                    <button
+                            type="button"
+                            class="btn btn-accent buy-btn"
+                            data-event="SBS MTV The Kpop Show Ticket Package"
+                            data-price="$140"
+                    >Get Ticket</button>
+                    <a href="#events" class="btn btn-ghost">Learn More</a>
+                </div>
+            </div>
+
+            <div class="hero-media">
+                <img src="1.png"  class="hero__image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Панель поиска (Grid) -->
+    <section class="search-section">
+        <div class="container">
+            <form class="search-grid" id="searchForm">
+                <label class="field">
+                    <span>Search Event</span>
+                    <input type="text" id="searchEvent" placeholder="Konser Jazz Indonesia">
+                </label>
+                <label class="field">
+                    <span>Place</span>
+                    <input type="text" id="searchPlace" placeholder="San Francisco / Barcelona">
+                </label>
+                <label class="field">
+                    <span>Time</span>
+                    <select id="searchTime">
+                        <option value="all">Any date</option>
+                        <option value="week">Weekdays</option>
+                        <option value="aug">AUG</option>
+                    </select>
+                </label>
+                <button type="submit" class="btn btn-accent">Find Events</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Upcoming Events (Grid) -->
+    <section class="section" id="events">
+        <div class="container">
+            <div class="section-head">
+                <h2>Upcoming Events</h2>
+                <div class="filters">
+                    <button type="button" class="chip is-active" data-filter="all">Weekdays</button>
+                    <button type="button" class="chip" data-filter="weekdays">Event Type</button>
+                    <button type="button" class="chip" data-filter="tour">Any Category</button>
+                </div>
+            </div>
+
+            <div class="events-grid" id="eventsGrid">
+                <article class="event-card" data-category="weekdays tour">
+                    <img src="3.png" class="event-cover" alt="Wonder Girls 2010 World Tour">
+                    <div class="event-main">
+                        <div class="event-date">
+                            <span class="month">APR</span>
+                            <span class="day">14</span>
+                        </div>
+                        <div class="event-body">
+                            <h3>Wonder Girls 2010 World Tour</h3>
+                            <p class="event-city">San Francisco</p>
+                            <p class="event-desc">We'll get you directly seated and inside to enjoy the show.</p>
+                            <div class="event-footer">
+                                <span class="price">$110</span>
+                                <button type="button" class="btn btn-primary buy-btn" data-event="Wonder Girls World Tour — San Francisco" data-price="$110">Get Ticket</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" data-category="tour">
+                    <img src="4.png" class="event-cover" alt="JYJ 2011 Worldwide Concert">
+                    <div class="event-main">
+                        <div class="event-date">
+                            <span class="month">MAY</span>
+                            <span class="day">20</span>
+                        </div>
+                        <div class="event-body">
+                            <h3>JYJ 2011 Worldwide Concert</h3>
+                            <p class="event-city">Barcelona</p>
+                            <p class="event-desc">Directly seated and inside for you to enjoy the show.</p>
+                            <div class="event-footer">
+                                <span class="price">$125</span>
+                                <button type="button" class="btn btn-primary buy-btn" data-event="JYJ Worldwide Concert — Barcelona" data-price="$125">Get Ticket</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" data-category="weekdays">
+                    <img src="5.png" class="event-cover" alt="Super Junior SM Town Live">
+                    <div class="event-main">
+                        <div class="event-date">
+                            <span class="month">JUN</span>
+                            <span class="day">18</span>
+                        </div>
+                        <div class="event-body">
+                            <h3>Super Junior SM Town Live</h3>
+                            <p class="event-city">New York City</p>
+                            <p class="event-desc">Directly seated and inside for you to enjoy the show.</p>
+                            <div class="event-footer">
+                                <span class="price">$135</span>
+                                <button type="button" class="btn btn-primary buy-btn" data-event="Super Junior SM Town Live — NYC" data-price="$135">Get Ticket</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" data-category="aug tour">
+                    <img src="6.png" class="event-cover" alt="Wonder Girls Encore Tour">
+                    <div class="event-main">
+                        <div class="event-date">
+                            <span class="month">AUG</span>
+                            <span class="day">14</span>
+                        </div>
+                        <div class="event-body">
+                            <h3>Wonder Girls Encore Tour</h3>
+                            <p class="event-city">San Francisco</p>
+                            <p class="event-desc">We'll get you directly seated and inside to enjoy the show.</p>
+                            <div class="event-footer">
+                                <span class="price">$115</span>
+                                <button type="button" class="btn btn-primary buy-btn" data-event="Wonder Girls Encore — San Francisco" data-price="$115">Get Ticket</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" data-category="aug">
+                    <img src="7.png" class="event-cover" alt="JYJ Summer Concert">
+                    <div class="event-main">
+                        <div class="event-date">
+                            <span class="month">AUG</span>
+                            <span class="day">20</span>
+                        </div>
+                        <div class="event-body">
+                            <h3>JYJ Summer Concert</h3>
+                            <p class="event-city">Barcelona</p>
+                            <p class="event-desc">Directly seated and inside for you to enjoy the show.</p>
+                            <div class="event-footer">
+                                <span class="price">$120</span>
+                                <button type="button" class="btn btn-primary buy-btn" data-event="JYJ Summer Concert — Barcelona" data-price="$120">Get Ticket</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" data-category="weekdays">
+                    <img src="8.png" class="event-cover" alt="Konser Jazz Indonesia">
+                    <div class="event-main">
+                        <div class="event-date">
+                            <span class="month">SEP</span>
+                            <span class="day">10</span>
+                        </div>
+                        <div class="event-body">
+                            <h3>Konser Jazz Indonesia</h3>
+                            <p class="event-city">Jakarta</p>
+                            <p class="event-desc">Evening jazz showcase with reserved seating and pass.</p>
+                            <div class="event-footer">
+                                <span class="price">$85</span>
+                                <button type="button" class="btn btn-primary buy-btn" data-event="Konser Jazz Indonesia" data-price="$85">Get Ticket</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+            <div class="center-actions">
+                <button type="button" class="btn btn-primary" >Load More</button>
+            </div>
+    <!-- Make your own Event -->
+    <section class="cta-banner">
+        <div class="container cta-grid">
+            <div class="hero-media">
+                <img src="2.png"  class="hero__image">
+            </div>
+            <div>
+                <h2>Make your own Event</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <button type="button" class="btn btn-accent buy-btn" data-event="Organizer Package — Create Event" data-price="$290">Create Events</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands (Grid) -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head center">
+                <h2>Join these brands</h2>
+                <p>We've had the pleasure of working with industry-defining brands.</p>
+            </div>
+            <div class="brands-grid">
+                <img src="sp.png" alt="spotify">
+                <img src="go.png" alt="">
+                <img src="yout.png" alt="">
+                <img src="micro.png" alt="">
+                <img src="image.png" alt="">
+                <img src="zoo.png" alt="">
+                <img src="uber.png" alt="">
+                <img src="grab.png" alt="">
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog (Grid) -->
+    <section class="section section-soft" id="blog">
+        <div class="container">
+            <div class="section-head">
+                <h2>Blog</h2>
+            </div>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <img src="zzzz.jpg" alt="">
+                    <h3>6 Strategies to Find Your Conference Keynote and Other Speakers</h3>
+                    <p>Sekarang, kamu bisa produksi tiket fisik untuk eventmu bersama Bostiketbos. Hanya perlu mengikuti beberapa langkah mudah.</p>
+                    <h1>12 Mar – Jhon Doe</h1>
+                </article>
+                </article>
+                <article class="blog-card">
+                    <img src="mm.jpg" alt="">
+                    <h3>How Successfully Used Paid Marketing to Drive Incremental Ticket Sales</h3>
+                    <p>Sekarang, kamu bisa produksi tiket fisik untuk eventmu bersama Bostiketbos. Hanya perlu mengikuti beberapa langkah mudah.</p>
+                    <h1>12 Mar – Jhon Doe</h1>
+                </article>
+                </article>
+                <article class="blog-card">
+                    <img src="ll.jpg" alt="">
+                    <h3>Introducing Workspaces: Work smarter, not harder with new navigation</h3>
+                    <p>Sekarang, kamu bisa produksi tiket fisik untuk eventmu bersama Bostiketbos. Hanya perlu mengikuti beberapa langkah mudah.</p>
+                   <h1>12 Mar – Jhon Doe</h1>
+                </article>
+                <button type="button" class="btn btn-primary" >Load More</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer" id="footer">
+    <div class="container footer-grid">
+        <div>
+            <strong class="logo">Eventick</strong>
+            <p>Eventick is a global self-service ticketing platform.</p>
+        </div>
+        <div>
+            <h4>Plan Events</h4>
+            <a href="#events">Create Events</a>
+            <a href="#delivery">Sell Tickets</a>
+            <a href="#delivery">Delivery Options</a>
+        </div>
+        <div>
+            <h4>Eventick</h4>
+            <a href="#top">About Us</a>
+            <a href="#blog">Blog</a>
+            <a href="#footer">Contact Us</a>
+        </div>
+        <div>
+            <h4>Stay In The Loop</h4>
+            <form class="subscribe-form" id="subscribeForm">
+                <input type="email" required placeholder="Enter your email address">
+                <button type="submit" class="btn btn-accent">Subscribe</button>
+            </form>
+            <p class="sub-msg" id="subMsg"></p>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <span>Copyright © 2026 Eventick</span>
+    </div>
+</footer>
+
+<!-- Модальное окно покупки и доставки -->
+<div class="modal-backdrop" id="ticketModal" hidden>
+    <div class="modal">
+        <div class="modal-head">
+            <h3>Get Ticket &amp; Delivery</h3>
+            <button type="button" class="close-btn" id="closeModal" aria-label="Закрыть">&times;</button>
+        </div>
+        <form id="ticketForm" class="modal-form">
+            <label>
+                Event
+                <input type="text" id="modalEvent" readonly>
+            </label>
+            <label>
+                Price
+                <input type="text" id="modalPrice" readonly>
+            </label>
+            <label>
+                Delivery Method
+                <select id="modalDelivery">
+                    <option value="E-ticket (Email / QR)">E-ticket (Email / QR)</option>
+                    <option value="Courier Physical Ticket">Courier Physical Ticket</option>
+                    <option value="Pickup Point / Box Office">Pickup Point / Box Office</option>
+                    <option value="Express Mail Tracking">Express Mail Tracking</option>
+                </select>
+            </label>
+            <label>
+                Email or Address
+                <input type="text" required placeholder="name@example.com / City, Street">
+            </label>
+            <button type="submit" class="btn btn-accent full-width">Confirm &amp; Add Ticket</button>
+            <p class="modal-status" id="modalStatus"></p>
+        </form>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById('ticketModal');
+    const closeModal = document.getElementById('closeModal');
+    const modalEvent = document.getElementById('modalEvent');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalDelivery = document.getElementById('modalDelivery');
+    const modalStatus = document.getElementById('modalStatus');
+    const cartCount = document.getElementById('cartCount');
+
+    let selectedDelivery = 'E-ticket (Email / QR)';
+    let tickets = 0;
+
+    function openTicketModal(eventName, price) {
+        modalEvent.value = eventName;
+        modalPrice.value = price;
+        modalDelivery.value = selectedDelivery;
+        modalStatus.textContent = '';
+        modal.hidden = false;
+    }
+
+    document.querySelectorAll('.buy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openTicketModal(btn.dataset.event, btn.dataset.price));
+    });
+
+    document.querySelectorAll('.delivery-card').forEach((card) => {
+        card.addEventListener('click', () => {
+            document.querySelectorAll('.delivery-card').forEach((c) => c.classList.remove('is-selected'));
+            card.classList.add('is-selected');
+            selectedDelivery = card.dataset.delivery;
+        });
+    });
+
+    document.getElementById('cartBtn').addEventListener('click', () => {
+        openTicketModal(tickets ? `Selected tickets: ${tickets}` : 'No tickets selected yet', tickets ? 'Checkout' : '$0');
+    });
+
+    document.getElementById('loginBtn').addEventListener('click', () => {
+        openTicketModal('Account Login', 'Free');
+    });
+
+    closeModal.addEventListener('click', () => { modal.hidden = true; });
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = true; });
+
+    document.getElementById('ticketForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        tickets += 1;
+        cartCount.textContent = String(tickets);
+        modalStatus.textContent = `Added! Delivery: ${modalDelivery.value}`;
+    });
+
+    document.querySelectorAll('.chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+            document.querySelectorAll('.chip').forEach((c) => c.classList.remove('is-active'));
+            chip.classList.add('is-active');
+            const filter = chip.dataset.filter;
+            document.querySelectorAll('.event-card').forEach((card) => {
+                const cats = card.dataset.category || '';
+                card.hidden = filter !== 'all' && !cats.includes(filter);
+            });
+        });
+    });
+
+    document.getElementById('loadMoreBtn').addEventListener('click', (e) => {
+        const grid = document.getElementById('eventsGrid');
+        const clone = grid.firstElementChild.cloneNode(true);
+        clone.querySelector('.buy-btn').addEventListener('click', (ev) => {
+            const b = ev.currentTarget;
+            openTicketModal(b.dataset.event, b.dataset.price);
+        });
+        grid.appendChild(clone);
+        e.currentTarget.textContent = 'More Loaded';
+    });
+
+    document.getElementById('subscribeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('subMsg').textContent = 'Subscribed!';
+    });
+</script>
+</body>
+</html>
